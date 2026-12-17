@@ -97,7 +97,26 @@ python main.py
 
 剔除 `duration` 的版本把上述脚本替换为 `*_no_dur.py` 与 `main_without_duration.py` 即可。
 
-依赖：`numpy`, `pandas`, `scikit-learn`, `lightgbm`, `xgboost`, `catboost`, `torch`, `optuna`。
+## 外部依赖库
+
+全部为第三方开源库，未使用任何私有组件：
+
+| 库 | 在项目中的用途 |
+| --- | --- |
+| `numpy` | 数组运算、OOF/测试集预测的保存与加载（`.npy`） |
+| `pandas` | 读取 `train/test/sample_submission.csv`、特征工程、生成提交文件 |
+| `scikit-learn` | `StratifiedKFold` 交叉验证、`roc_auc_score` 评估、`StandardScaler` 标准化、`RidgeCV` / `LogisticRegression` 做 Stacking 融合 |
+| `lightgbm` | LightGBM 分类器（含早停），作为基模型之一 |
+| `xgboost` | XGBoost 分类器（`hist` + CUDA），作为基模型之一 |
+| `catboost` | CatBoost 分类器（GPU、原生类别特征），作为基模型之一 |
+| `torch` | PyTorch，实现 `TabularMLP`（Embedding + 全连接）与训练循环 |
+| `optuna` | 贝叶斯超参数搜索（`tune_*.py`，以 5 折平均 AUC 为目标） |
+
+安装示例（按官方源即可，GPU 版 `torch` / `xgboost` / `catboost` 需按本机 CUDA 版本选择对应发行包）：
+
+```bash
+pip install numpy pandas scikit-learn lightgbm xgboost catboost optuna torch
+```
 
 ## 说明
 
